@@ -6,7 +6,7 @@ COM files contain flat JavaVCPU instructions. They are not x86 executables. DOS 
 
 The seeded `HELLO.COM` uses guest services to print a greeting and return to the shell:
 
-![HELLO.COM running in JV-DOS and returning to the prompt](images/dos-com-run.png)
+![HELLO.COM running in JV-DOS and returning to the prompt](https://infer4y.github.io/JavaVCPU/wiki/images/dos-com-run.png)
 
 | Entry | Inputs | Result |
 | --- | --- | --- |
