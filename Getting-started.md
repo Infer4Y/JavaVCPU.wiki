@@ -13,7 +13,7 @@ The normal launch initializes display, audio, input, and storage. A missing disk
 
 | BIOS POST | Ready for commands |
 | --- | --- |
-| ![BIOS POST before DOS boots](images/bios-post.png) | ![JV-DOS startup and prompt](images/dos-shell.png) |
+| ![BIOS POST before DOS boots](https://infer4y.github.io/JavaVCPU/wiki/images/bios-post.png) | ![JV-DOS startup and prompt](https://infer4y.github.io/JavaVCPU/wiki/images/dos-shell.png) |
 
 The POST screen appears briefly. The `A>` prompt is ready for keyboard input. See the [complete screenshot gallery](Screenshots).
 
