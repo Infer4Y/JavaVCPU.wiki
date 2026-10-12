@@ -6,7 +6,7 @@ These captures show the current JavaVCPU display and Disk Workshop using a separ
 
 | BIOS POST | JV-DOS shell |
 | --- | --- |
-| ![BIOS power-on self-test reporting POST OK](https://infer4y.github.io/JavaVCPU/wiki/images/bios-post.png) | ![JV-DOS 1.1 startup banner and command prompt](images/dos-shell.png) |
+| ![BIOS power-on self-test reporting POST OK](https://infer4y.github.io/JavaVCPU/wiki/images/bios-post.png) | ![JV-DOS 1.1 startup banner and command prompt](https://infer4y.github.io/JavaVCPU/wiki/images/dos-shell.png) |
 | Normal boot briefly displays POST before entering DOS. | Click the display and type a command at `A>`. |
 
 | Shell help | Programming help |
