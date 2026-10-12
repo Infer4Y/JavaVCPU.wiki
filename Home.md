@@ -4,7 +4,7 @@
 
 The [screenshot gallery](wiki/Screenshots.md) covers boot, shell/help, directory, source editing, documents, images, music, program execution, graphics demos and Disk Workshop. Screenshots also appear beside the relevant instructions in the guides.
 
-![JV-DOS 1.1 startup and command prompt](wiki/images/dos-shell.png)
+![JV-DOS 1.1 startup and command prompt](https://infer4y.github.io/JavaVCPU/wiki/images/dos-shell.png)
 
 ```text
 docs/
@@ -29,5 +29,3 @@ examples/
   bare-metal/  # commented .hex listings and generated .bin files
   dos/         # .JVS source, HI.hex and generated HI.COM
 ```
-
-This is a local documentation package; no GitHub wiki has been published. If you later choose to publish, the contents of `docs/wiki/`, including `images/`, belong at the root of the repository's separate `.wiki.git` checkout. Keep example programs in the main repository. Image links are relative to each page so they work both in the repository and in that wiki checkout.
