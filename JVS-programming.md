@@ -1,12 +1,12 @@
 # JVS programming
 
-JVS is a text interpreter built into the DOS shell. Store one statement per physical line. Use uppercase keywords and registers A-H. Values are decimal bytes; use 0-255. Arithmetic and the numeric parser wrap at 256. `RUN` clears the eight JVS registers at program start. These guest variables are separate from the CPU registers used by the interpreter.
+JVS is a text interpreter built into the DOS shell. Store one statement per physical line. Use uppercase keywords and registers A-P. Values are decimal bytes; use 0-255. Arithmetic and the numeric parser wrap at 256. `RUN` clears the sixteen JVS registers at program start. These guest variables are separate from the CPU registers used by the interpreter.
 
 | Editing source | Running the captured arithmetic demo |
 | --- | --- |
-| ![Highlighted arithmetic source in the DOS editor](https://infer4y.github.io/JavaVCPU/wiki/images/dos-editor.png) | ![JVS arithmetic producing 42 and returning to DOS](https://infer4y.github.io/JavaVCPU/wiki/images/dos-jvs-run.png) |
+| ![Highlighted arithmetic source in the DOS editor](https://raw.githubusercontent.com/wiki/Infer4Y/JavaVCPU/images/dos-editor.png) | ![JVS arithmetic producing 42 and returning to DOS](https://raw.githubusercontent.com/wiki/Infer4Y/JavaVCPU/images/dos-jvs-run.png) |
 
-This captured source multiplies 6 by 7 and outputs 42. The [screenshot gallery](Screenshots) also includes the `CODEHELP` reference screen.
+This captured source multiplies 6 by 7 and outputs 42. This guide is the language reference; programming help is kept outside the resident kernel.
 
 | Syntax | Meaning |
 | --- | --- |
@@ -54,6 +54,6 @@ END
 
 This prints 0 through 4, then DONE. Line 4 jumps to line 6 when A reaches 5; otherwise line 5 returns to line 2. Do not add a leading comment or blank line without adjusting the targets. This file is `examples/dos/COUNT.JVS`.
 
-Create a source file with `EDIT NAME.JVS` and save with Esc, or import it through Workshop. Run with `RUN NAME.JVS`. Keep the entire file within 240 bytes and each statement within 100 characters. Tabs imported through Workshop become four spaces. Esc aborts between statements. Errors report the source line and return to DOS; `CODEHELP` shows the supported syntax. Nested `RUN` from a running script is rejected.
+Create a source file with `EDIT NAME.JVS` and save with Esc, or import it through Workshop. Run with `RUN NAME.JVS`. Keep the entire file within 61,200 bytes and each statement within 100 characters. Tabs imported through Workshop become four spaces. Esc aborts between statements. Errors report the source line and return to DOS; use the syntax table above for reference. Nested `RUN` from a running script is rejected.
 
-The interpreter shares the shell dispatcher, so shell commands can appear in scripts too; they can modify files or halt the system. Prefer the language commands above for portable small examples.
+The interpreter shares the shell dispatcher but accepts only the language commands above and `JCTRL` to launch the desktop. Filesystem commands and system shutdown commands are unavailable inside source programs.

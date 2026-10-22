@@ -1,56 +1,128 @@
 # Tooling and Disk Workshop
 
-Disk Workshop is the browser-local tool at `tools/disk-workshop/index.html`. Open that file directly after cloning the project; keep `disk.js` beside it. It requires no web server and uploads nothing. The selected disk is copied into browser memory; edits do not replace the host file automatically.
+Use **JDK 26** for Java/Gradle commands. The project includes an offline disk editor, guest application generators, headless checks, an optional WEB transport gateway, and wiki maintenance tools.
 
-![Disk Workshop directory and text source editor](https://infer4y.github.io/JavaVCPU/wiki/images/workshop-text.png)
+## Disk Workshop
 
-## Import and install files
+Open [tools/disk-workshop/index.html](https://github.com/Infer4Y/JavaVCPU/blob/master/tools/disk-workshop/index.html) locally in a modern browser. Keep `disk.js` and `desktop.js` beside it. No server or upload is needed; edits stay in the browser until you download a disk.
 
-1. Run normal JavaVCPU at least once to install the system and initialize the directory, then stop the VM.
-2. Back up `storage.img` and open Workshop's `index.html` in a modern browser.
-3. Choose **Open storage.img** and select the project's 16 MiB disk.
-4. Choose **Import files**, or **New text file**. For editor changes, choose **Apply to disk**.
-5. Choose **Download updated disk**. The browser downloads `storage-updated.img`.
-6. While the VM is stopped, replace the project's `storage.img` with the downloaded image using that exact name.
-7. Restart JavaVCPU. Use `DIR`, then `RUN`, `VIEW`, `IMAGE` or `PLAY` for the imported file.
+1. Run the updated VM once to create a JVFS disk, then stop it. Older experimental formats are reformatted on startup.
+2. Open the 16 MiB `storage.img` in Workshop.
+3. Browse folders, import files, or create text, images and tunes. **Apply to disk** commits editor changes to the browser's working copy.
+4. **Download updated disk**, replace `storage.img` while the VM is stopped, then restart.
 
-The directory allows 16 files of at most 240 bytes each. The tool preserves bytes outside its directory and initialization marker, including the BIOS/kernel. An import batch uses a working clone so a failed import does not partially apply the batch.
+JVFS uses one volume per disk with 1 KiB clusters, 24-bit file lengths and growing directories. Workshop preserves firmware bytes, validates chains and directory ownership, and stages replacements before freeing original data. Failed import batches leave the working disk unchanged. Replacing a file needs temporary free space for the entire new file.
 
-## Editor and conversions
+Names have up to twelve uppercase ASCII characters; imported names normalize to an eight-character base and three-character extension. Names may repeat in different folders. Duplicate imports can replace a file. Click a folder to enter; **Parent folder** returns.
 
-Select a directory row to inspect a file. Text / JVS uses ASCII text. Binary / COM, images and tunes use two-digit hex bytes separated by whitespace in the content editor. Choose the correct format when creating a new file. Renaming in the editor requires **Apply to disk**. **Download file** exports only the selected file. **Delete file** edits the browser copy; a disk download is still required.
-
-Imported names are normalized to an eight-character base plus a three-character extension, uppercase; unsupported base characters become underscores. The underlying format supports up to 12 name bytes. Duplicate normalized names can replace an existing file, so check the directory after imports.
-
-| Import | Conversion / use |
+| Input / feature | Result |
 | --- | --- |
-| TXT, JVS, BAT, ASM, MD | UTF-8 decoded, then restricted to ASCII; CRLF becomes LF, tabs become four spaces |
-| COM / other binary | Raw bytes; COM must use VM opcodes |
-| PNG, JPEG, GIF, WebP, BMP | Proportional resize to at most 15 by 15, alpha composited on black, palette quantization |
-| MID, MIDI | Standard MIDI format 0/1 with PPQN timing converted to JM events |
-| IMG beginning `JI` | Existing guest image format |
-| JMT | Existing guest music format |
+| Text / JVS | ASCII with LF newlines; imported tabs become four spaces |
+| Binary / COM | Raw guest bytes; editor shows two-digit hex |
+| PNG/JPEG and other supported images | JI palette image, resized to at most 240 by 240 |
+| MIDI format 0/1, PPQN | Eight-voice JM events; tempo changes/running status supported |
+| Short-tune composer | One `MIDI_NOTE FRAME_DURATION` pair per line |
+| Add sample files | `WELCOME.TXT`, `SMILE.IMG`, `THEME.JMT` |
+| **Add JCTRL bundle** | `JCTRL.COM`, `TEXTEDIT.COM`, `PAINT.COM` together in the current folder |
+| Download file | Export the selected file separately |
+| Download updated disk | Export the complete edited image |
 
-MIDI supports running status, tempo changes, note-on/off and four-note polyphony. Program changes and controller effects are not preserved; percussion becomes noise. More than four simultaneous notes or more than 59 output events requires shortening the input. The tune composer takes `MIDI_NOTE FRAME_DURATION` per line, up to 29 notes; e.g. `60 6`, `64 6`, `67 12` produces `THEME.JMT`.
+The bundle operation accepts identical installed files; a conflicting different file or full disk rejects the entire operation without partial installation. Normal startup manages these apps in drive 0's root. Workshop copies are manual and do not acquire automatic-update ownership. [JCTRLSET.COM](Installers) offers an alternative guest setup wizard.
 
-**Add sample files** adds `WELCOME.TXT`, `SMILE.IMG` and `THEME.JMT`. Use `VIEW WELCOME.TXT`, `IMAGE SMILE.IMG` and `PLAY THEME.JMT` after downloading/installing the disk.
+The disk capacity differs from program RAM: fullscreen EDIT/COM/JVS loading is bounded to 61,200 bytes; JCTRL's DOS window and small graphics apps use 8 KiB, while larger document apps can use up to 91 pages. TextEdit's document limit is 4 KiB. TYPE/VIEW, COPY/APPEND and music stream through resident filesystem services; music may exceed 64 KiB.
 
-| Palette preview | Short-tune composer |
+The following Workshop capture is retained from **October 11, 2026**. It illustrates the layout; current Workshop uses JVFS folders and the **Add JCTRL bundle** action.
+
+![Earlier Workshop layout with directory and text editor](https://raw.githubusercontent.com/wiki/Infer4Y/JavaVCPU/images/workshop-text.png)
+
+Open `tools/disk-workshop/test.html` beside the tool for browser checks covering large files/directories, moves, cycles, transactional failures, media conversion and bundle installation. See [the Workshop README](https://github.com/Infer4Y/JavaVCPU/blob/master/tools/disk-workshop/README.md).
+
+## Build guest assets
+
+Run from the repository root:
+
+| Gradle task | Generated asset |
 | --- | --- |
-| ![Disk Workshop displaying palette image data and preview](https://infer4y.github.io/JavaVCPU/wiki/images/workshop-image.png) | ![Disk Workshop with the tune composer expanded](https://infer4y.github.io/JavaVCPU/wiki/images/workshop-tune.png) |
+| `desktopImage` | `examples/dos/JCTRL.COM` and Workshop's `desktop.js` bundle |
+| `textEditExample` | `examples/jctrl/TEXTEDIT.COM` |
+| `paintExample` | `examples/jctrl/PAINT.COM` |
+| `desktopInstaller` | Self-contained `examples/jctrl/JCTRLSET.COM` |
+| `browserExample` | `examples/jctrl/WEB.COM` |
+| `jctrlExamples` | `examples/jctrl/PONG.COM` |
+| `javadoc` | `build/docs/javadoc/index.html` |
 
-See [Screenshots](Screenshots) for the corresponding guest document, image and playback views.
+```powershell
+.\gradlew.bat desktopImage textEditExample paintExample desktopInstaller browserExample jctrlExamples
+```
 
-## Troubleshooting
+These generators assemble ordinary JavaVCPU instructions. Rebuild the desktop together with apps that require newer shared services. Stop the VM before replacing manual disk copies. The normal installer generates managed bundle content from the Java assemblers, independently of manually imported copies.
 
-| Symptom | Check |
+`powershell -ExecutionPolicy Bypass -File examples/build.ps1` converts commented hex examples into raw binary files. It is not a general mnemonic assembler.
+
+## Run checks
+
+```powershell
+.\gradlew.bat build
+```
+
+For focused checks:
+
+| Task | Coverage |
 | --- | --- |
-| No supported BIOS header | Start the current VM normally first; a blank or older-format image is rejected |
-| File too large | 240 bytes includes media headers and every source newline |
-| Imported file absent in DOS | Apply edits, download disk, stop VM, replace correct working-directory disk, restart |
-| Wrong execution behavior | Inspect file type; text is interpreted, binary is bytecode |
-| Can't type | Focus the display window; hold quotes/backtick long enough for polling |
-| Source error | Uppercase keywords, spaces between arguments, correct physical jump lines |
-| Invalid executable | Import generated COM bytes, not text/hex or host executable bytes |
+| `storageRegression` | Real resident JVFS bytecode, large files/directories, RAM, display, desktop, ownership and Pong |
+| `desktopServicesRegression` | Independent COM clients, shared application ABI and rendering cost |
+| `paintRegression`, `paintInstallRegression` | Paint input/drawing, validation, file failure, compositing and managed installation |
+| `textEditRegression`, `textEditPerformanceRegression`, `editorInstallRegression` | Text/hex editing, fidelity, interaction cost and managed installation |
+| `installerRegression` | INSTALL/MV, external-media setup, collisions, replacement, full disks and resume |
+| `browserRegression` | WEB rendering, streaming, persistent cache, cancellation and bounds |
+| `browserNavigationRegression` | Redirects, URLs, links, Back, chunked framing and gateway requests |
+| `browserFormsRegression` | GET forms, query editing, select defaults and later link groups |
 
-The converter checks can be run by opening `tools/disk-workshop/test.html`. It exercises the format code in a browser. See [Disk and media formats](Disk-and-media-formats) for byte layouts.
+The main-based regression compiler does not require external test libraries. Disposable disk images and captures go under `build/`. Network regressions use local fixtures; opt-in live-site checks are separate.
+
+## Optional WEB HTTPS gateway
+
+```powershell
+python tools/web-gateway/web_gateway.py
+```
+
+Leave it on **127.0.0.1:8080** and press G in WEB's page/error view. The Python standard-library helper verifies TLS certificates and hostnames, decompresses gzip/deflate, and returns redirects for the guest to resolve. It does not render HTML or provide JavaScript, authentication or cookies. DOS `BROWSE` is a separate basic HTTP reader.
+
+`python tools/web-gateway/test_web_gateway.py` runs transport checks. Add `--guest-classes build/classes/storageRegression` to include actual WEB guest execution against a local HTTPS fixture; OpenSSL is needed to create its temporary certificates. See [gateway options and tests](https://github.com/Infer4Y/JavaVCPU/blob/master/tools/web-gateway/README.md).
+
+## Refresh screenshots
+
+Use [the capture workflow](https://github.com/Infer4Y/JavaVCPU/blob/master/tools/wiki/README.md) to regenerate current guest pixels on disposable disks:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/wiki/capture.ps1
+```
+
+It runs the guest application regressions, captures shell/desktop views through `WikiScreenshots.java`, and copies reviewed output names into `docs/wiki/images/`. Captures are 768 by 768, an exact 3x enlargement of the 256 by 256 palette framebuffer. They are headless guest-rendered pixels, not Swing-window screenshots. The gallery labels older Workshop/browser UI captures separately.
+
+## Wiki checkout and publishing
+
+`docs/wiki/` is the editable source; **`wiki/` is a Git submodule** with origin `https://github.com/Infer4Y/JavaVCPU.wiki.git`. Initialize it after cloning:
+
+```powershell
+git submodule update --init wiki
+git -C wiki checkout master
+git -C wiki pull --ff-only
+python tools/wiki/sync.py
+python tools/wiki/sync.py --check
+git -C wiki diff --check
+git -C wiki diff --stat
+```
+
+Sync copies pages and images without deleting remote-only files. It rewrites repository-relative source links and image URLs for GitHub wiki rendering, and strips `.md` from wiki page links. Wiki images are committed into its own `images/` directory and served through `raw.githubusercontent.com/wiki/Infer4Y/JavaVCPU/`.
+
+After reviewing the result, publish the wiki commit, then record its new submodule pointer in the main repository:
+
+```powershell
+git -C wiki add --all
+git -C wiki commit -m "Update JavaVCPU, JV-DOS, JCTRL and tooling guides"
+git -C wiki push origin master
+git add .gitmodules wiki docs/wiki tools/wiki
+```
+
+Commit those main-repository paths with your normal changes. The wiki and main repository have separate histories: pushing the main repository alone does not publish wiki edits. Since these pages describe the current working tree, source links for newly added implementation files become available after those files are also committed and pushed to the main repository.
