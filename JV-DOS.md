@@ -13,7 +13,7 @@ Programs can launch directly: enter `HI.COM`, `DEMO.JVS`, or a bare name such as
 | Command | Purpose / example |
 | --- | --- |
 | `HELP` | Everyday shell commands |
-| `DRIVE`, `DRIVE N` | Show/select a mounted storage device (0-255); resets to the volume root |
+| `DRIVE`, `DRIVE N` | Show the current device; selecting mounted N (0-255) resets to its volume root |
 | `INSTALL FILE.COM` | Copy a binary program from the current folder to drive 0 root; preserve the source and refuse collisions |
 | `MV FILE.COM 0:` | Move a binary program to drive 0 root; delete the source only after successful commit |
 | `DIR` | List the current folder; folders show `<DIR>` |
@@ -87,11 +87,11 @@ Tab completes the word at the cursor. Repeated Tab cycles matching command names
 
 `src/main/java/xyz/ignite4inferneo/jvdos/JvDosImage.java` describes guest instructions with named `OPCode` values, one emitted instruction per line. `Asm.emit` checks operand counts before encoding bytes. Labels and the `get`/`put`, `call`/`ret` and file-buffer helpers hide address fixups and state layout.
 
-A-D hold working values, E/F support existing addressing sequences, and G/H implement far branches and the COM entry stubs. I/J handle indirect RAM reads without overwriting A-H. K/L hold glyph pixel coordinates, avoiding temporary RAM writes during rendering. M-P are available for future routines. Helpers can overwrite their documented scratch registers; guest JVS variables A-P live separately at bank 0, page 252, offsets 224-239.
+A-D hold working values, E/F support existing addressing sequences, and G/H implement far branches and the COM entry stubs. I/J handle indirect RAM reads without overwriting A-H. K/L hold glyph pixel coordinates, avoiding temporary RAM writes during rendering. M supplies glyph ink and N-P carry far-service return addresses in the resident glyph/filesystem conventions. Helpers can overwrite their documented scratch registers; guest JVS variables A-P live separately at bank 0, page 252, offsets 224-239.
 
 The kernel emits ordinary VCPU instructions. `GuestFileSystem.java` provides the shared driver; `DosFileSystem.java` and `DesktopFileSystem.java` are guest clients. Installation and Workshop implement the same disk format independently. The compact command dictionary, trimmed HELP and resident glyph renderer remain shared.
 
-## Experimental desktop
+## JCTRL desktop
 
 Enter `JCTRL` to start the managed desktop. Startup also bundles TextEdit and Paint. For a manual copy, use Workshop Add JCTRL bundle, then `RUN JCTRL.COM` from its folder. The [desktop guide](Experimental-desktop) covers mouse windows, the guest program runner, image/music playback, and installation.
 

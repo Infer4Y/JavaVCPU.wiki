@@ -20,7 +20,7 @@ REGISTERS[Registers.PAGE.address()] = 0;
 REGISTERS[Registers.COUNTER.address()] = 0;
 ```
 
-Build and run Main with JDK 26 from the project root. Device/disk initialization still runs, but BIOS and DOS are not executed. Change the path to select another example; restore the original boot call afterward. No runtime changes are included with these wiki sources.
+Build and run Main with JDK 26 from the project root. Device/disk initialization still runs, but BIOS and DOS are not executed. Change the path to select another example; restore the original boot call afterward. Restore the original boot call when returning to JV-DOS; this is a source-level experiment rather than a launcher option.
 
 | Source / binary | Behavior |
 | --- | --- |
@@ -72,4 +72,18 @@ The `Programs` loader also includes these display examples. Select the correspon
 | --- | --- |
 | ![Built-in HELLO CPU display greeting](https://raw.githubusercontent.com/wiki/Infer4Y/JavaVCPU/images/display-hello-cpu.png) | ![Still frame of the falling and settling pixel animation](https://raw.githubusercontent.com/wiki/Infer4Y/JavaVCPU/images/snowfall.png) |
 
-The [complete screenshot gallery](Screenshots) includes DOS execution, its editor and all media viewers.
+These two built-in demo captures predate the October 22 guest screenshot refresh; they illustrate the selected demos rather than the current DOS shell. The [complete screenshot gallery](Screenshots) includes current DOS and JCTRL application views.
+
+## JCTRL examples
+
+Startup bundles JCTRL, TextEdit and Paint. WEB and Pong are optional imports into a JVFS folder with free space; DRIVE-/DRIVE+ selects mounted disks in Files. Import `.COM` files with Workshop, download the disk, restart, and open them from JCTRL Files.
+
+| Gradle task | Program / purpose |
+| --- | --- |
+| `paintExample` | `examples/jctrl/PAINT.COM`, palette painting and native JI save/load |
+| `textEditExample` | `examples/jctrl/TEXTEDIT.COM`, windowed text/hex editor |
+| `browserExample` | `examples/jctrl/WEB.COM`, HTTP text browser and optional HTTPS gateway |
+| `jctrlExamples` | `examples/jctrl/PONG.COM`, mouse-controlled game |
+| `desktopInstaller` | `examples/jctrl/JCTRLSET.COM`, fullscreen DOS bundle setup |
+
+See [JCTRL applications](JCTRL-applications) for controls and [Installers](Installers) for setup and portable transfer commands.

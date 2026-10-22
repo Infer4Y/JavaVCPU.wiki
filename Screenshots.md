@@ -69,7 +69,7 @@ WEB captures use local regression-server fixtures, not live websites. See [appli
 
 ## Earlier Disk Workshop captures
 
-The following browser captures are retained from **October 11, 2026**. They show the tool's editor/preview/composer layout, before the current JVFS folder and bundle-install updates. Current controls and limits are documented in [Tooling and Disk Workshop](Tooling-and-Disk-Workshop).
+These are **archival screenshots**, not a capture of the current Workshop. The following browser captures are retained from **October 11, 2026**. They show the tool's editor/preview/composer layout, before the current JVFS folder and bundle-install updates. Current controls and limits are documented in [Tooling and Disk Workshop](Tooling-and-Disk-Workshop).
 
 ![Earlier Workshop directory and text editor](https://raw.githubusercontent.com/wiki/Infer4Y/JavaVCPU/images/workshop-text.png)
 

@@ -1,6 +1,6 @@
 # Instruction set
 
-Each instruction is one opcode byte followed by operands. `a`, `b`, `r`, `out`, `x`, `y`, `color`, `page` and `target` below are **register indices**. `value`, `address` and `port` are literal bytes. Operands are positional in the order shown. R is the register file; M is memory on MEMORY_BANK:PAGE.
+The current ISA has **31 opcodes (0-30)**. Each instruction is one opcode byte followed by operands. `a`, `b`, `r`, `out`, `x`, `y`, `color`, `page` and `target` below are **register indices**. `value`, `address` and `port` are literal bytes. Operands are positional in the order shown. R is the register file; M is memory on MEMORY_BANK:PAGE.
 
 | Decimal / hex | Instruction | Bytes | Effect |
 | --- | --- | --- | --- |
